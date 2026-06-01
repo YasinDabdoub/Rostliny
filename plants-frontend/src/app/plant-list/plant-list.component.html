@@ -1,0 +1,71 @@
+<div style="max-width: 1100px; margin: 40px auto; font-family: 'Georgia', serif; padding: 0 20px;">
+
+  <h1 style="font-size: 2rem; color: #2d5a27; margin-bottom: 30px; border-bottom: 3px solid #2d5a27; padding-bottom: 10px;">
+    Actis - Rostliny
+  </h1>
+
+  <!-- pridat rostlinu -->
+  <div style="background: #f0f7ee; padding: 24px; border-radius: 10px; margin-bottom: 40px; border: 1px solid #c8e6c9;">
+    <h2 style="margin-top: 0; color: #2d5a27; font-size: 1.2rem;">Přidat rostlinu</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+      <input [(ngModel)]="newPlant.jmeno" placeholder="Jméno" style="padding: 10px; border: 1px solid #ccc; border-radius: 6px;"/>
+      <input [(ngModel)]="newPlant.barva" placeholder="Barva" style="padding: 10px; border: 1px solid #ccc; border-radius: 6px;"/>
+      <input [(ngModel)]="newPlant.lokace" placeholder="Lokace" style="padding: 10px; border: 1px solid #ccc; border-radius: 6px;"/>
+      <input [(ngModel)]="newPlant.frekvenceZalevani" placeholder="Frekvence záleví (dny)" type="number" style="padding: 10px; border: 1px solid #ccc; border-radius: 6px;"/>
+      <button (click)="addPlant()" style="grid-column: span 2; padding: 10px 20px; background: #2d5a27; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem;">
+        Přidat
+      </button>
+    </div>
+  </div>
+  <!-- tabule rostlin -->
+  <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+    <thead>
+    <tr style="background: #2d5a27; color: white;">
+      <th style="padding: 14px 16px; text-align: left;">Jméno</th>
+      <th style="padding: 14px 16px; text-align: left;">Barva</th>
+      <th style="padding: 14px 16px; text-align: left;">Lokace</th>
+      <th style="padding: 14px 16px; text-align: left;">Frekvence</th>
+      <th style="padding: 14px 16px; text-align: left;">Naposledy záléváno</th>
+      <th style="padding: 14px 16px; text-align: left;">Kdy zalít</th>
+      <th style="padding: 14px 16px; text-align: left;">Akce</th>
+    </tr>
+    </thead>
+    <tbody>
+    <ng-container *ngFor="let plant of plants; let i = index">
+
+      <tr *ngIf="editingPlant?.id !== plant.id" [style.background]="i % 2 === 0 ? '#f9f9f9' : 'white'">
+        <td style="padding: 12px 16px; font-weight: bold;">{{ plant.jmeno }}</td>
+        <td style="padding: 12px 16px;">{{ plant.barva }}</td>
+        <td style="padding: 12px 16px;">{{ plant.lokace }}</td>
+        <td style="padding: 12px 16px;">{{ plant.frekvenceZalevani }} dní</td>
+        <td style="padding: 12px 16px;">{{ formatDate(plant.naposledyZalevano) }}</td>
+        <td style="padding: 12px 16px;">{{ nextWatering(plant) }}</td>
+        <td style="padding: 12px 16px;">
+          <button (click)="waterPlant(plant.id)" style="margin-right: 6px; padding: 6px 10px; background: #1565c0; color: white; border: none; border-radius: 5px; cursor: pointer;">Zalít</button>
+          <button (click)="startEdit(plant)" style="margin-right: 6px; padding: 6px 10px; background: #f57f17; color: white; border: none; border-radius: 5px; cursor: pointer;">Upravit</button>
+          <button (click)="deletePlant(plant.id)" style="padding: 6px 10px; background: #c62828; color: white; border: none; border-radius: 5px; cursor: pointer;">Smazat</button>
+        </td>
+      </tr>
+
+      <!-- edit -->
+      <tr *ngIf="editingPlant?.id === plant.id" style="background: #fff8e1;">
+        <td style="padding: 8px;"><input [(ngModel)]="editingPlant!.jmeno" style="padding: 6px; width: 90%; border: 1px solid #ccc; border-radius: 4px;"/></td>
+        <td style="padding: 8px;"><input [(ngModel)]="editingPlant!.barva" style="padding: 6px; width: 90%; border: 1px solid #ccc; border-radius: 4px;"/></td>
+        <td style="padding: 8px;"><input [(ngModel)]="editingPlant!.lokace" style="padding: 6px; width: 90%; border: 1px solid #ccc; border-radius: 4px;"/></td>
+        <td style="padding: 8px;"><input [(ngModel)]="editingPlant!.frekvenceZalevani" type="number" style="padding: 6px; width: 90%; border: 1px solid #ccc; border-radius: 4px;"/></td>
+        <td colspan="2"></td>
+        <td style="padding: 8px;">
+          <button (click)="saveEdit()" style="margin-right: 6px; padding: 6px 10px; background: #2d5a27; color: white; border: none; border-radius: 5px; cursor: pointer;">Uložit</button>
+          <button (click)="cancelEdit()" style="padding: 6px 10px; background: #999; color: white; border: none; border-radius: 5px; cursor: pointer;">Zrušit</button>
+        </td>
+      </tr>
+
+    </ng-container>
+
+    <tr *ngIf="plants.length === 0">
+      <td colspan="7" style="padding: 20px; text-align: center; color: #999;">Zatím žádné rostliny.</td>
+    </tr>
+    </tbody>
+  </table>
+
+</div>

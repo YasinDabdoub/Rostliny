@@ -1,0 +1,18 @@
+[1A[1D[0K[1;33m| [22;39mRunning application...[m
+
+
+[2A[1m<[0;1m-------------> 0% CONFIGURING [71ms][m[37D[1B[1m> root project > Resolve files of configuration 'classpath'[m[59D[1B[2A[1m<[0;32;1m=============[0;39;1m> 100% CONFIGURING [174ms][m[40D[1B[1m> Resolve dependencies of :detachedConfiguration3 > Resolve files of configurat[m[79D[1B[2A[1m<[0;32;1m=============[0;39;1m> 100% CONFIGURING [271ms][m[40D[1B[1m> Resolve dependencies of :detachedConfiguration3[m[0K[49D[1B[2A[1m<[0;32;1m=============[0;39;1m> 100% CONFIGURING [371ms][m[40D[1B> IDLE[0K[6D[1B[2A[1m<[0;32;1m=============[0;39;1m> 100% CONFIGURING [471ms][m[40D[2B[2A[1m<[0;32;1m=============[0;39;1m> 100% CONFIGURING [571ms][m[40D[1B[1m> Resolve files of configuration ':detachedConfiguration120'[m[60D[1B[2A[1m<[0;32;1m=============[0;39;1m> 100% CONFIGURING [671ms][m[40D[1B> IDLE[0K[6D[1B[2A[1m<[0;32;1m===========[0;39;1m--> 85% EXECUTING [771ms][m[0K[37D[1B[1m> :bootRun[m[10D[1B[2A[1m<[0;32;1m===========[0;39;1m--> 85% EXECUTING [871ms][m[37D[2B[2A[1m<[0;32;1m===========[0;39;1m--> 85% EXECUTING [971ms][m[37D[2B[2A[1m<[0;32;1m===========[0;39;1m--> 85% EXECUTING [1s][m[0K[34D[2B[2A[0K
+>                                                                            <[0K
+>                            ____           _ _                              <
+>                           / ___|_ __ __ _(_) |___                          <
+>                          | |  _| '__/ _` | | / __|                         <
+>                          | |_| | | | (_| | | \__ \                         <
+>                           \____|_|  \__,_|_|_|___/                         <
+>                          https://grails.apache.org                         <
+>                                                                            <
+
+[0K
+[0K
+[2A[1m<[0;32;1m===========[0;39;1m--> 85% EXECUTING [2s][m[34D[1B[1m> :bootRun[m[10D[1B[2A[1m<[0;32;1m===========[0;39;1m--> 85% EXECUTING [3s][m[34D[2B[2A[1m<[0;32;1m===========[0;39;1m--> 85% EXECUTING [4s][m[34D[2B[2A[1m<[0;32;1m===========[0;39;1m--> 85% EXECUTING [5s][m[34D[2B[2A[1m<[0;32;1m===========[0;39;1m--> 85% EXECUTING [6s][m[34D[2B[2A[1m<[0;32;1m===========[0;39;1m--> 85% EXECUTING [7s][m[34D[2B[2A[1m<[0;32;1m===========[0;39;1m--> 85% EXECUTING [8s][m[34D[2B[2AGrails application running at http://localhost:8080 in environment: development[0K
+[1B[0K
+[2A[1m<[0;32;1m===========[0;39;1m--> 85% EXECUTING [8s][m[34D[1B[1m> :bootRun[m[10D[1B[2A[1m<[0;32;1m===========[0;39;1m--> 85% EXECUTING [9s][m[34D[2B
